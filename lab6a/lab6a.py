@@ -25,10 +25,8 @@ def self_attention(x, wq, bq, wk, bk, wv, bv):
 
 def softmax_jacobian(z):
     y = softmax(z)
-    # В ячейке (i, j) получается произведение -y[i] * y[j].
     jacobian = -np.outer(y, y)
     for i in range(len(y)):
-        # Сумма остальных вероятностей сохраняет точность при y[i], близком к 1.
         others = sum(y[j] for j in range(len(y)) if j != i)
         jacobian[i, i] = y[i] * others
     return jacobian
