@@ -73,7 +73,6 @@ def compare_on_holdout(features, y):
     x_train, x_test, y_train, y_test = train_test_split(
         features, y, test_size=0.2, random_state=SEED
     )
-    # Эффект признака можно оценить, если он меняется в обучающей части.
     varying = x_train.std(axis=0) > 0
     scaler = StandardScaler().fit(x_train[:, varying])
     x_train = scaler.transform(x_train[:, varying])
